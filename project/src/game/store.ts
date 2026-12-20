@@ -170,6 +170,7 @@ class Game {
   private upSet = new Set<string>();
   private achSet = new Set<string>();
   private lastTick = Date.now();
+  private lastUiEmit = 0;
   private lastAch = 0;
   private lastSave = 0;
   private autoAcc = 0;
@@ -986,7 +987,12 @@ class Game {
       this.lastSave = now;
       this.save();
     }
-    this.emit();
+    // UI не нуждается в обновлении на каждом 100-мс игровом тике.
+    // Действия игрока по-прежнему вызывают emit() немедленно.
+    if (now - this.lastUiEmit >= 250) {
+      this.lastUiEmit = now;
+      this.emit();
+    }
   };
 }
 
