@@ -20,6 +20,8 @@ export default function ParticleCanvas({ apiRef }: { apiRef: Ref<ParticlesApi> }
     apiRef,
     () => ({
       burst(x, y, opts) {
+        // Уважаем системную настройку уменьшения анимации.
+        if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
         const n = opts?.n ?? 8;
         const colors = opts?.colors ?? ["#ffd34e", "#ff9a1f", "#ffffff"];
         const power = opts?.power ?? 1;
@@ -48,7 +50,7 @@ export default function ParticleCanvas({ apiRef }: { apiRef: Ref<ParticlesApi> }
     const ctx = canvas.getContext("2d")!;
     const resize = () => {
       const r = canvas.getBoundingClientRect();
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
       canvas.width = Math.max(1, Math.floor(r.width * dpr));
       canvas.height = Math.max(1, Math.floor(r.height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
